@@ -401,6 +401,7 @@ DateFormat format = new SimpleDateFormat("HH:mm");
 xTick.setFormat(format);
 ```
 
+
 #### Grid
 
 ##### Foreground
@@ -429,13 +430,242 @@ Style of grid is a line style of grid line defined with the enum LineStyle.
 | dot           | LineStyle.DOT        | ![dot](images/documentation/dot.png)            |
 | dash dot      | LineStyle.DASHDOT    | ![dashdot](images/documentation/dashdot.png)    |
 | dash dot dot  | LineStyle.DASHDOTDOT | ![dashdotdot](images/documentation/dashdot.png) |
-| none          | LineStyle.NONE       |  |
+| none          | LineStyle.NONE       |                                                 |
 
 The folowing example code sets the line style of X grid to solid.
 
 ```java
 IGrid xGrid = axisSet.getXAxis(0).getGrid();
 xGrid.setStyle(LineStyle.SOLID);
+```
+
+
+#### Series Set
+
+Series Set is a container of series.
+
+The folowing example code gets series set from chart.
+
+```java
+ISeriesSet seriesSet = chart.getSeriesSet();
+```
+
+##### Series Id
+
+Series Id is an identifier of series. When creating series, series type and series id have to be given.
+
+```java
+String seriesId = "line series";
+ISeries series = seriesSet.createSeries(SeriesType.LINE, seriesId);
+```
+
+You can get series from series set with series id as below.
+
+```java
+ISeries series = seriesSet.getSeries(seriesId);
+```
+
+You can delete series in series set with series id as below.
+
+```java
+seriesSet.deleteSeries(seriesId);
+```
+
+##### Series Order
+
+Series Order is an order to draw series on chart. Typically, the series order can be important when enabling stack series or when series is overlaid by other series.
+
+The series order is determined by the order of creating series, and can be re-ordered with following methods.
+
+```java
+seriesSet.bringForward("line series");
+seriesSet.sendBackward("line series");
+seriesSet.bringToFront("line series");
+seriesSet.sendToBack("line series");
+```
+
+
+#### Series
+
+##### Visibility
+
+Visibility of series is a state indicating whether to show series.
+
+The folowing example code sets the series invisible.
+
+```java
+ISeries series = seriesSet.getSeries(seriesId);
+series.setVisible(false);
+```
+
+##### Series Type
+
+Series Type is a property which can be either line series SeriesType.LINE or bar series SeriesType.BAR. When creating series, series type and series id have to be given.
+
+```java
+String seriesId = "line series";
+ISeries series = seriesSet.createSeries(SeriesType.BAR, seriesId);
+```
+
+##### Stack
+
+Stack of series is a property to stack multiple series.
+
+![stack](images/documentation/stack.png)
+
+The folowing example code stacks the bar series.
+
+```java
+barSeries1.enableStack(true);
+barSeries2.enableStack(true);
+```
+
+
+#### Line Series
+
+##### Symbol Type
+
+Symbol Type is a tyle of plot symbol defined with the enum PlotSymbolType.
+
+| Description       | Value                            | Style                                                            |
+| :---              |                            ----: |                                                            ----: |
+| circle            | PlotSymbolType.CIRCLE            | ![circle](images/documentation/circle.png)                       |
+| square            | PlotSymbolType.SQUARE            | ![square](images/documentation/square.png)                       |
+| diamond           | PlotSymbolType.DIAMOND           | ![diamond](images/documentation/diamond.png)                     |
+| triangle          | PlotSymbolType.TRIANGLE          | ![triangle](images/documentation/triangle.png)                   |
+| inverted triangle | PlotSymbolType.INVERTED_TRIANGLE | ![inverted_triangle](images/documentation/inverted_triangle.png) |
+| cross             | PlotSymbolType.CROSS             | ![cross](images/documentation/cross.png)                         |
+| plus              | PlotSymbolType.PLUS              | ![plus](images/documentation/plus.png)                           |
+| none              | PlotSymbolType.NONE              |                                                                  |
+
+![symboltype](images/documentation/symboltype.png)
+
+The folowing example code sets the symbol type to square.
+
+```java
+series.setSymbolType(PlotSymbolType.SQUARE);
+```
+
+##### Symbol Size
+
+Symbol Size is a side length of square to draw series symbol. If symbol type is circle, symbol size is equal to diameter.
+
+![symbolsize](images/documentation/symbolsize.png)
+
+The folowing example code sets the symbol size to 6 pixels.
+
+```java
+series.setSymbolSize(6);
+```
+
+##### Symbol Color
+
+Symbol Color is a color of series symbol which is set with ```org.eclipse.swt.graphics.Color```.
+
+![symbolcolor](images/documentation/symbolcolor.png)
+
+The folowing example code sets the symbol color to red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+series.setSymbolColor(color);
+```
+
+The following example code sets the different symbol color for each data point.
+
+```java
+Color[] colors = ...
+series.setSymbolColor(colors);
+```
+
+##### Line Style
+
+Line Style of line series is a line style defined with the enum ```LineStyle```.
+
+| Description   | Value                | Style                                           |
+| :---          |                ----: |                                           ----: |
+| solid         | LineStyle.SOLID      | ![solid](images/documentation/solid.png)        |
+| dash          | LineStyle.DASH       | ![dash](images/documentation/dash.png)          |
+| dot           | LineStyle.DOT        | ![dot](images/documentation/dot.png)            |
+| dash dot      | LineStyle.DASHDOT    | ![dashdot](images/documentation/dashdot.png)    |
+| dash dot dot  | LineStyle.DASHDOTDOT | ![dashdotdot](images/documentation/dashdot.png) |
+| none          | LineStyle.NONE       |                                                 |
+
+![series_linestyle](images/documentation/series_linestyle.png)
+
+The folowing example code sets the line style to dot.
+
+```java
+series.setLineStyle(LineStyle.DOT);
+```
+
+##### Line Color
+
+Line Color is a color of line series which is set with ```org.eclipse.swt.graphics.Color```.
+
+![series_linecolor](images/documentation/series_linecolor.png)
+
+The folowing example code sets the line color to red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+series.setLineColor(color);
+```
+
+##### Line Width
+
+Line Width of line series is a width to draw line and plot symbol.
+
+![series_linewidth](images/documentation/series_linewidth.png)
+
+The folowing example code sets the line width to 3 pixels.
+
+```java
+series.setLineWidth(3);
+```
+
+##### Anti-Aliasing
+
+Anti-Aliasing of line series is a property to set the anti-aliasing value for drawing line of line series.
+
+The anti-aliasing is set with the following value.
+
+| Description               | Value       |
+| :---                      |       ----: |
+| enable anti-aliasing      | SWT.ON      |
+| disable anti-aliasing     | SWT.OFF     |
+| set anti-aliasing default | SWT.DEFAULT |
+
+If number of data points is too large, the series is drawn as a collection of dots rather than lines. In this case, the anti-alias doesn't really make effect, and just causes performance degradation. Therefore, client code may automatically enable/disable the anti-alias for each series depending on the number of data points, or alternatively may let end-user configure it.
+
+The folowing example code enables anti-aliasing for line series.
+
+```java
+series.setAntialias(SWT.ON);
+```
+
+##### Area
+
+Area of line series is a property to fill between line series and axis with color. If there are multiple stacked series with category axis, the area between line series will be filled.
+
+![series_area](images/documentation/series_area.png)
+
+The folowing example code enables the area chart.
+
+```java
+series.enableArea(true);
+```
+
+##### Step
+
+Step of line series is a property to show line with step.
+
+![series_step](images/documentation/series_step.png)
+
+The folowing example code enables the step chart.
+
+```java
+series.enableStep(true);
 ```
 
 
