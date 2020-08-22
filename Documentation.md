@@ -143,7 +143,7 @@ Orientation of chart is a state indicating whether chart orientation is horizont
 The orientation is set with the following value.
 
 | Description             | Value          |
-| :---                    |     :----:     |
+| :---                    |          ----: |
 | horizontal orientation  | SWT.HORIZONTAL |
 | vertical orientation    | SWT.VERTICAL   |
 
@@ -187,7 +187,7 @@ axisSet.deleteYAxis(axisId);
 
 ##### Adjust Range
 
-Adjust Range of axis set is an operation to adjust the range of all axes so that all series are fully shown. If you want to adjust the range of only a certain axis, please refer to [TODO LINK](###-axis-set) 2.4.5.
+Adjust Range of axis set is an operation to adjust the range of all axes so that all series are fully shown. If you want to adjust the range of only a certain axis, please refer to [Adjust Range](####-adjust-range).
 
 ![adjust_range](images/documentation/adjust_range.png)
 
@@ -197,13 +197,208 @@ axisSet.adjustRange();
 
 ##### Zoom
 
-Zoom of axis set is an operation to zoom in or out the range of all axes. If you want to zoom only a certain axis, please refer to [TODO LINK](###-axis-set) 2.4.6.
+Zoom of axis set is an operation to zoom in or out the range of all axes. If you want to zoom only a certain axis, please refer to [Zoom](####-zoom).
 
 ![zoom.png](images/documentation/zoom.png)
 
 ```java
 axisSet.zoomIn();
 axisSet.zoomOut();
+```
+
+#### Axis
+
+##### Direction
+
+Direction of axis can be either X or Y. The direction cannot be changed once it is set when axis is created. Even if changing the orientation of chart, the direction of axis is persistent.
+
+##### Position
+
+Position of axis can be either primary or secondary. Primary means the position at bottom or left side of chart, while secondary means the position top or right side of chart. By default, the position is primary.
+
+The position is set with the following enum value.
+
+| Description         | Value              |
+| :---                |              ----: |
+| primary position    | Position.Primary   |
+| secondary position  | Position.Secondary |
+
+![position](images/documentation/position.png)
+
+The folowing example code changes the position of Y axis from primary to secondary.
+
+```java
+IAxis yAxis = axisSet.getYAxis(0);
+yAxis.setPosition(Position.Secondary);
+```
+
+##### Range
+
+Range of axis is a range shown on plot area.
+
+The folowing example code sets the range of X axis between 1.5 and 3.5.
+
+```java
+IAxis xAxis = axisSet.getXAxis(0);
+xAxis.setRange(new Range(1.5, 3.5));
+```
+
+##### Log Scale
+
+Log Scale is a state that the axis scale is logarithmic.
+
+![logscale](images/documentation/logscale.png)
+
+The folowing example code enables the log scale for Y axis.
+
+```java
+IAxis yAxis = axisSet.getYAxis(0);
+yAxis.enableLogScale(true);
+```
+
+##### Adjust Range
+
+Adjust Range of axis is an operation to adjust the range of axis.
+
+![adjust_yrange](images/documentation/adjust_yrange.png)
+
+The folowing example code adjusts the range of Y axis.
+
+```java
+IAxis yAxis = axisSet.getYAxis(0);
+yAxis.adjustRange();
+```
+
+##### Zoom
+
+Zoom of axis is an operation to zoom in or out the range of axis.
+
+![zoom_y](images/documentation/zoom_y.png)
+
+The folowing example code zooms in and out the range of Y axis.
+
+```java
+IAxis yAxis = axisSet.getYAxis(0);
+yAxis.zoomIn();
+yAxis.zoomOut();
+```
+
+The folowing example code zooms in and out the range of Y axis at the given coordinate instead of at center of axis range.
+
+```java
+IAxis yAxis = axisSet.getYAxis(0);
+yAxis.zoomIn(0.5);
+yAxis.zoomOut(0.5);
+```
+
+##### Scroll
+
+Scroll of axis is an operation to scroll up or down the range of axis.
+
+![scroll](images/documentation/scroll.png)
+
+The folowing example code scrolls up or down the range of Y axis.
+
+```java
+IAxis yAxis = axisSet.getYAxis(0);
+yAxis.scrollUp();
+yAxis.scrollDown();
+```
+
+##### Category
+
+Category is a type of axis to show a chart categorizing multile series. It retuires category series to be shown as tick labels on axis.
+
+![category](images/documentation/category.png)
+
+The folowing example code enables a category axis with cagegory series (Jan, Feb,...).
+
+```java
+IAxis xAxis = axisSet.getXAxis(0);
+xAxis.setCategorySeries(new String[] { "Jan", "Feb", "Mar", "Apr", "May" });
+xAxis.enableCategory(true)
+```
+
+
+#### Axis Tick
+
+##### Foreground
+
+Foreground of axis tick is a color of axis tick marks and labels. The foreground is set with ```org.eclipse.swt.graphics.Color```.
+
+![axistick_foreground](images/documentation/axistick_foreground.png)
+
+The folowing example code sets the foreground color of X axis tick to red.
+
+```java
+IAxisTick xTick = axisSet.getXAxis(0).getTick();
+
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+xTick.setForeground(color);
+```
+
+##### Font
+
+Font of axis tick is a font of axis tick labels which is set with org.eclipse.swt.graphics.Font.
+
+![axistick_font](images/documentation/axistick_font.png)
+
+The folowing example code sets the font size of X axis tick to 14 points.
+
+```java
+IAxisTick xTick = axisSet.getXAxis(0).getTick();
+
+Font font = new Font(Display.getDefault(), "Tahoma", 14, SWT.BOLD);
+xTick.setFont(font);
+```
+
+##### Visibility
+
+Visibility of axis tick is a state indicating whether to show axis line, axis tick marks and labels.
+
+![axistick_visibility](images/documentation/axistick_visibility.png)
+
+The folowing example code sets the X axis tick invisible.
+
+```java
+IAxisTick xTick = axisSet.getXAxis(0).getTick();
+xTick.setVisible(false);
+```
+
+##### Tick Mark Step Hint
+
+Tick Mark Step Hint is a property to give a hint for calculating the size of tick mark step.
+
+![axistick_stephint](images/documentation/axistick_stephint.png)
+
+The folowing example code sets the tick mark step hint to 20 pixels.
+
+```java
+IAxisTick xTick = axisSet.getXAxis(0).getTick();
+xTick.setTickMarkStepHint(20);
+```
+
+##### Format
+
+Format is a property to format the axis tick labels. java.text.DecimalFormat and java.text.DateFormat should be used for double[] and java.util.Date[] respectively.
+
+![axistick_format](images/documentation/axistick_format.png)
+
+The folowing example code sets the format for double array to attach the unit "M" to Y axis tick value.
+
+```java
+IAxisTick yTick = axisSet.getYAxis(0).getTick();
+yTick.setFormat(new DecimalFormat("#####.#M"));
+```
+
+The folowing example code sets the format for Date array to show hour and minute.
+
+```java
+lineSeries.setXDateSeries(xSeries); // xSeries is an array of java.util.Date
+IAxisTick xTick = axisSet.getXAxis(0).getTick();
+
+DateFormat format = new SimpleDateFormat("HH:mm");
+xTick.setFormat(format);
 ```
 
 
