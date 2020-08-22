@@ -187,7 +187,7 @@ axisSet.deleteYAxis(axisId);
 
 ##### Adjust Range
 
-Adjust Range of axis set is an operation to adjust the range of all axes so that all series are fully shown. If you want to adjust the range of only a certain axis, please refer to [Adjust Range](####-adjust-range).
+Adjust Range of axis set is an operation to adjust the range of all axes so that all series are fully shown. If you want to adjust the range of only a certain axis, please refer to [Axis: Adjust Range](###-axis).
 
 ![adjust_range](images/documentation/adjust_range.png)
 
@@ -197,7 +197,7 @@ axisSet.adjustRange();
 
 ##### Zoom
 
-Zoom of axis set is an operation to zoom in or out the range of all axes. If you want to zoom only a certain axis, please refer to [Zoom](####-zoom).
+Zoom of axis set is an operation to zoom in or out the range of all axes. If you want to zoom only a certain axis, please refer to [Axis: Zoom](###-axis).
 
 ![zoom.png](images/documentation/zoom.png)
 
@@ -399,6 +399,43 @@ IAxisTick xTick = axisSet.getXAxis(0).getTick();
 
 DateFormat format = new SimpleDateFormat("HH:mm");
 xTick.setFormat(format);
+```
+
+#### Grid
+
+##### Foreground
+
+Foreground of grid is a color of grid line which is set with ```org.eclipse.swt.graphics.Color```.
+
+![grid_foreground](images/documentation/grid_foreground.png)
+
+The folowing example code sets the foreground of X grid to red.
+
+```java
+IGrid xGrid = axisSet.getXAxis(0).getGrid();
+
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+xGrid.setForeground(color);
+```
+
+##### Style
+
+Style of grid is a line style of grid line defined with the enum LineStyle.
+
+| Description   | Value                | Style                                           |
+| :---          |                ----: |                                           ----: |
+| solid         | LineStyle.SOLID      | ![solid](images/documentation/solid.png)        |
+| dash          | LineStyle.DASH       | ![dash](images/documentation/dash.png)          |
+| dot           | LineStyle.DOT        | ![dot](images/documentation/dot.png)            |
+| dash dot      | LineStyle.DASHDOT    | ![dashdot](images/documentation/dashdot.png)    |
+| dash dot dot  | LineStyle.DASHDOTDOT | ![dashdotdot](images/documentation/dashdot.png) |
+| none          | LineStyle.NONE       |  |
+
+The folowing example code sets the line style of X grid to solid.
+
+```java
+IGrid xGrid = axisSet.getXAxis(0).getGrid();
+xGrid.setStyle(LineStyle.SOLID);
 ```
 
 
