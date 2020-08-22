@@ -83,5 +83,129 @@ Finally, series are fully shown.
 ![linechart](images/documentation/linechart.png)
 
 
+### Concepts
+
+#### Overview
+
+As described in the class diagram below, Chart is composed of Legend, Title, Axis Set and Series Set. Axis Set and Series Set are a container of axes and series respectively. Axis is composed of Grid, Title and Axis Tick. Series has Series Label.
+
+![class_diagram](images/documentation/class_diagram.png)
+
+#### Chart
+
+##### Plot Area
+
+Plot Area is an area where series are drawn.
+
+![plot_area](images/documentation/plot_area.png)
+
+Since plot area is ```org.eclipse.swt.widgets.Composite```, you can add key/mouse listeners or pop up menus on it.
+
+```java
+Composite composite = chart.getPlotArea();
+composite.addListener(SWT.MouseDown, new Listener() {
+    public void handleEvent(Event event) {
+        //
+    }
+});
+```
+
+##### Background
+
+Background of chart is a background color except for legend and prot area. The background is set with org.eclipse.swt.graphics.Color.
+
+![background](images/documentation/background.png)
+
+The folowing example code sets the background to light red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 128, 128);
+chart.setBackground(color);
+```
+
+##### Background in Plot Area
+
+Background in Plot Area is a background color in plot area. The background is set with ```org.eclipse.swt.graphics.Color```.
+
+![background_in_plotarea](images/documentation/background_in_plotarea.png)
+
+The folowing example code sets the background in plot area to light red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 128, 128);
+chart.setBackgroundInPlotArea(color);
+```
+
+##### Orientation
+
+Orientation of chart is a state indicating whether chart orientation is horizontal or vertical. The horizontal orientation means that the direction of X axis (Jan, Feb, Mar,...) is horizontal as shown on the left hand side in the screenshot below. The vertical orientation means that the direction of X axis is vertical as shown on the right hand side in the screenshot.
+
+The orientation is set with the following value.
+
+| Description             | Value          |
+| :---                    |     :----:     |
+| horizontal orientation  | SWT.HORIZONTAL |
+| vertical orientation    | SWT.VERTICAL   |
+
+![orientation](images/documentation/orientation.png)
+
+The folowing example code sets the vertical orientation.
+
+```java
+chart.setOrientation(SWT.VERTICAL);
+```
+
+#### Axis Set
+
+Axis Set is a container of axes.
+
+The folowing example code gets axis set from chart.
+
+```java
+IAxisSet axisSet = chart.getAxisSet();
+```
+
+##### Axis Id
+
+Axis Id is an identifier of axis. By default, axis set has X axis and Y axis with axis id 0. SWTChart supports multiple axes (e.g. having one X Axis and two Y axes), and axis id will be automatically assigned when creating additional axes.
+
+```java
+int axisId = axisSet.createYAxis();
+```
+
+You can get an axis from axis set with axis id as below.
+
+```java
+IAxis yAxis = axisSet.getYAxis(axisId);
+```
+
+You can delete the created axis in axis set with axis id as below.
+
+```java
+axisSet.deleteYAxis(axisId);
+```
+
+##### Adjust Range
+
+Adjust Range of axis set is an operation to adjust the range of all axes so that all series are fully shown. If you want to adjust the range of only a certain axis, please refer to [TODO LINK](###-axis-set) 2.4.5.
+
+![adjust_range](images/documentation/adjust_range.png)
+
+```java
+axisSet.adjustRange();
+```
+
+##### Zoom
+
+Zoom of axis set is an operation to zoom in or out the range of all axes. If you want to zoom only a certain axis, please refer to [TODO LINK](###-axis-set) 2.4.6.
+
+![zoom.png](images/documentation/zoom.png)
+
+```java
+axisSet.zoomIn();
+axisSet.zoomOut();
+```
+
+
 ## Extensions
 ```org.eclipse.swtchart.extensions```
