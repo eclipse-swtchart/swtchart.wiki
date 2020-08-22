@@ -669,5 +669,20 @@ series.enableStep(true);
 ```
 
 
+#### Bar Series
+
+##### Bar Padding
+
+Bar Padding is a padding size of bar in percentage. By default, the bar padding is 20%.7
+
+![series_barpadding](images/documentation/series_barpadding.png)
+
+The folowing example code sets the bar padding to 50%.
+
+```java
+series.setBarPadding(50);
+```
+
+
 ## Extensions
 ```org.eclipse.swtchart.extensions```
