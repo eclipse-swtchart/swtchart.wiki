@@ -683,6 +683,242 @@ The folowing example code sets the bar padding to 50%.
 series.setBarPadding(50);
 ```
 
+##### Bar Color
+
+Bar Color is a color of bar series which is set with ```org.eclipse.swt.graphics.Color```.
+
+![series_barcolor](images/documentation/series_barcolor.png)
+
+The folowing example code sets the bar color to right green.
+
+```java
+Color color = new Color(Display.getDefault(), 80, 240, 180);
+series.setBarColor(color);
+```
+
+
+#### Series Label
+
+Series Label is a label shown next to each plot.
+
+```java
+ISeriesLabel seriesLabel = series.getLabel();
+```
+
+##### Format
+
+Format is a format defined in ```java.text.DecimalFormat``` to show series label.
+
+![serieslabel_format](images/documentation/serieslabel_format.png)
+
+The folowing example code sets the format of series label to show with fixed point numbers.
+
+```java
+seriesLabel.setFormat("##.0");
+```
+
+The folowing example code sets the different format for each data point.
+
+```java
+String[] formats = ...
+seriesLabel.setFormat(formats);
+```
+
+
+##### Foreground
+
+Foreground of series label is a color of series label which is set with ```org.eclipse.swt.graphics.Color```.
+
+![serieslabel_foreground](images/documentation/serieslabel_foreground.png)
+
+The folowing example code sets the color of series label to red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+seriesLabel.setForeground(color);
+```
+
+##### Font
+
+Font of series label is set with ```org.eclipse.swt.graphics.Font```.
+
+![serieslabel_font](images/documentation/serieslabel_font.png)
+
+The folowing example code sets the font of series label.
+
+```java
+Font font = new Font(Display.getDefault(), "Tahoma", 10, SWT.BOLD);
+seriesLabel.setFont(font);
+```
+
+##### Visibility
+
+Visibility of series label is a state indicating whether to show series label.
+
+The folowing example code sets the series label invisible.
+
+```java
+seriesLabel.setVisible(false);
+```
+
+
+#### Error Bar
+
+Error Bar is an bar typically used to indicate standard deviation or standard error.
+
+```java
+ISeries series = ...
+IErrorBar xErrorBar = series.getXErrorBar();
+IErrorBar yErrorBar = series.getYErrorBar();
+```
+
+##### Type
+
+Type of error bar is a property defined with the enum ```ErrorBarType```.
+
+| Description   | Value                | Style                                                        |
+| :---          |                ----: |                                                        ----: |
+| both          | ErrorBarType.BOTH    | ![error_bar_both](images/documentation/error_bar_both.png)   |
+| plus          | ErrorBarType.PLUS    | ![error_bar_plus](images/documentation/error_bar_plus.png)   |
+| minus         | ErrorBarType.MINUS   | ![error_bar_minus](images/documentation/error_bar_minus.png) |
+
+![error_bar_type](images/documentation/error_bar_type.png)
+
+The folowing example code sets the error bar type to both.
+
+```java
+yErrorBar.setType(ErrorBarType.BOTH);
+```
+
+##### Color
+
+Color of error bar is set with ```org.eclipse.swt.graphics.Color```.
+
+![error_bar_color](images/documentation/error_bar_color.png)
+
+The folowing example code sets the color of error bar to red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+yErrorBar.setColor(color);
+```
+
+##### Line Width
+
+Line Width is a width to draw line of error bar.
+
+![error_bar_linewidth](images/documentation/error_bar_linewidth.png)
+
+The folowing example code sets the line width to 3 pixels.
+
+```java
+yErrorBar.setLineWidth(3);
+```
+
+##### Error Value
+
+Error Value can be set either as a common value for all data points or as different plus/minus value for each data point.
+
+The folowing example code sets the error 0.1 for all data points.
+
+```java
+yErrorBar.setError(0.1);
+```
+
+The folowing example code sets the different error for each data point.
+
+```java
+yErrorBar.setPlusErrors(plusErrors);// plusError is an array of double
+yErrorBar.setMinusErrors(minusErrors);// minusError is an array of double
+```
+
+##### Visibility
+
+Visibility of error bar is a state indicating whether to show error bar.
+
+The folowing example code sets the series label visible.
+
+```java
+yErrorBar.setVisible(true);
+```
+
+
+#### Legend
+
+Legend is a legend shown next to plot area.
+
+```java
+ILegend legend = chart.getLegend();
+```
+
+##### Position
+
+Position of legend can be set with the following enum value.
+
+| Description               | Value       |
+| :---                      |       ----: |
+| top      | SWT.TOP      |
+| bottom     | SWT.BOTTOM     |
+| left | SWT.LEFT |
+| right | SWT.RIGHT |
+
+![legend_position](images/documentation/legend_position.png)
+
+The folowing example code changes the position of legend from right to top.
+
+```java
+legend.setPosition(SWT.TOP);
+```
+
+##### Foreground
+
+Foreground of legend is a color of series ids on legend which is set with ```org.eclipse.swt.graphics.Color```.
+
+![legend_foreground](images/documentation/legend_foreground.png)
+
+The folowing example code sets the foreground color of legend to red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+legend.setForeground(color);
+```
+
+##### Background
+
+Background of legend is a background color of legend area which is set with ```org.eclipse.swt.graphics.Color```.
+
+![legend_background](images/documentation/legend_background.png)
+
+The folowing example code sets the background color of legend to green.
+
+```java
+Color color = new Color(Display.getDefault(), 80, 240, 180);
+legend.setBackground(color);
+```
+
+##### Font
+
+Font of legend is a font of series ids on legend which is set with ```org.eclipse.swt.graphics.Font```.
+
+![legend_font](images/documentation/legend_font.png)
+
+The folowing example code sets the font size of legend to 12 points.
+
+```java
+Font font = new Font(Display.getDefault(), "Tahoma", 12, SWT.BOLD);
+legend.setFont(font);
+```
+
+##### Visibility
+
+Visibility of legend is a state indicating whether to show legend.
+
+The folowing example code sets the legend visible.
+
+```java
+legend.setVisible(true);
+```
+
 
 ## Extensions
 ```org.eclipse.swtchart.extensions```
