@@ -920,5 +920,391 @@ legend.setVisible(true);
 ```
 
 
+#### Title
+
+Title is shown at the top of chart as a chart title, and also shown at each title as a axis title.
+
+The folowing example code gets the graph title, X axis title and Y axis title.
+
+```java
+ITitle graphTitle = chart.getTitle();
+ITitle xAxisTitle = xAxis.getTitle();
+ITitle yAxisTitle = yAxis.getTitle();
+```
+
+##### Text
+
+Text of title is set with ```java.lang.String```.
+
+![title](images/documentation/title.png)
+
+The folowing example code sets the text of graph title, X axis title and Y axis title.
+
+```java
+graphTitle.setText("Chart");
+xAxisTitle.setText("X Axis");
+yAxisTitle.setText("Y Axis");
+```
+
+##### Foreground
+
+Foreground of title is a color of title which is set with ```org.eclipse.swt.graphics.Color```.
+
+![title_foreground](images/documentation/title_foreground.png)
+
+The folowing example code sets the foreground of titles to red.
+
+```java
+Color color = new Color(Display.getDefault(), 255, 0, 0);
+graphTitle.setForeground(color);
+xAxisTitle.setForeground(color);
+yAxisTitle.setForeground(color);
+```
+
+##### Font
+
+Font of title is set with ```org.eclipse.swt.graphics.Font```.
+
+![title_font](images/documentation/title_font.png)
+
+The folowing example code sets the font size of title to 16 points, and sets the font style to italic.
+
+```java
+Font font = new Font(Display.getDefault(), "Tahoma", 16, SWT.ITALIC);
+graphTitle.setFont(font);
+xAxisTitle.setFont(font);
+yAxisTitle.setFont(font);
+```
+
+##### Visibility
+
+Visibility of title is a state indicating whether to show title.
+
+The folowing example code sets the titles invisible.
+
+```java
+graphTitle.setVisible(false);
+xAxisTitle.setVisible(false);
+yAxisTitle.setVisible(false);
+```
+
+
+#### Examples
+
+##### Showing line chart
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Line Chart Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Data Points");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// create line series
+ILineSeries lineSeries = (ILineSeries) chart.getSeriesSet()
+    .createSeries(SeriesType.LINE, "line series");
+lineSeries.setYSeries(ySeries);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing bar series
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Bar Chart Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Data Points");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// create bar series
+IBarSeries barSeries = (IBarSeries) chart.getSeriesSet()
+    .createSeries(SeriesType.BAR, "bar series");
+barSeries.setYSeries(ySeries);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing scatter chart
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Scatter Chart Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Score A");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Score B");
+
+// create scatter series
+ILineSeries scatterSeries = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "scatter series");
+scatterSeries.setLineStyle(LineStyle.NONE);
+scatterSeries.setXSeries(xSeries);
+scatterSeries.setYSeries(ySeries);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing area chart
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Area Chart Example");
+
+// create line series
+ILineSeries lineSeries1 = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "line series 1");
+scatterSeries.setYSeries(ySeries1);
+lineSeries1.setLineColor(Display.getDefault().getSystemColor(
+                SWT.COLOR_RED));
+lineSeries1.enableArea(true);
+
+ILineSeries lineSeries2 = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "line series 2");
+lineSeries2.setYSeries(ySeries2);
+lineSeries2.enableArea(true);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing step chart
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Step Chart Example");
+
+// create line series
+ILineSeries lineSeries = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "line series");
+lineSeries.setYSeries(ySeries);
+lineSeries.setSymbolType(PlotSymbolType.NONE);
+lineSeries.enableStep(true);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing stack series
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Stack Series Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Month");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// set category
+chart.getAxisSet().getXAxis(0).enableCategory(true);
+chart.getAxisSet().getXAxis(0).setCategorySeries(
+        new String[] { "Jan", "Feb", "Mar", "Apr", "May" });
+
+// create bar series
+IBarSeries barSeries1 = (IBarSeries) chart.getSeriesSet().createSeries(
+        SeriesType.BAR, "bar series 1");
+barSeries1.setYSeries(ySeries1);
+barSeries1.setBarColor(Display.getDefault().getSystemColor(
+                SWT.COLOR_GREEN));
+
+IBarSeries barSeries2 = (IBarSeries) chart.getSeriesSet().createSeries(
+        SeriesType.BAR, "bar series 2");
+barSeries2.setYSeries(ySeries2);
+
+// enable stack series
+barSeries1.enableStack(true);
+barSeries2.enableStack(true);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing axis with log scale
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Log Scale Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Data Points");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// create line series
+ILineSeries lineSeries = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "line series");
+lineSeries.setYSeries(ySeries);
+
+// set log scale
+chart.getAxisSet().getYAxis(0).enableLogScale(true);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Setting orientation
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set the chart orientation
+chart.setOrientation(SWT.VERTICAL);
+
+// set titles
+chart.getTitle().setText("Orientation Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Data Points");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// create bar series
+IBarSeries barSeries = (IBarSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.BAR, "bar series");
+barSeries.setYSeries(ySeries);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing category axis
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Category Axis Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Month");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// set category
+chart.getAxisSet().getXAxis(0).enableCategory(true);
+chart.getAxisSet().getXAxis(0).setCategorySeries(
+        new String[] { "Jan", "Feb", "Mar", "Apr", "May" });
+
+// create bar series
+IBarSeries barSeries1 = (IBarSeries) chart.getSeriesSet().createSeries(
+        SeriesType.BAR, "bar series 1");
+barSeries1.setYSeries(ySeries1);
+barSeries1.setBarColor(Display.getDefault().getSystemColor(
+        SWT.COLOR_GREEN));
+
+IBarSeries barSeries2 = (IBarSeries) chart.getSeriesSet().createSeries(
+        SeriesType.BAR, "bar series 2");
+barSeries2.setYSeries(ySeries2);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing series label
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Series Label Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Data Points");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude");
+
+// create line series
+ILineSeries lineSeries = (ILineSeries) chart.getSeriesSet()
+    .createSeries(SeriesType.LINE, "line series");
+lineSeries.setYSeries(ySeries);
+
+// set label visible
+lineSeries.getLabel().setVisible(true);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing error bars
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// create line series
+ILineSeries lineSeries = (ILineSeries) chart.getSeriesSet()
+    .createSeries(SeriesType.LINE, "line series");
+lineSeries.setYSeries(ySeries);
+
+// set error bars
+IErrorBar errorBar = series.getYErrorBar();
+errorBar.setVisible(true);
+errorBar.setError(0.1);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+##### Showing multiple axes
+
+```java
+// create a chart
+Chart chart = new Chart(composite, SWT.NONE);
+
+// set titles
+chart.getTitle().setText("Multiple Axes Example");
+chart.getAxisSet().getXAxis(0).getTitle().setText("Data Points");
+chart.getAxisSet().getYAxis(0).getTitle().setText("Amplitude 1");
+
+// create second Y axis
+int axisId = chart.getAxisSet().createYAxis();
+
+// set the properties of second Y axis
+IAxis yAxis2 = chart.getAxisSet().getYAxis(axisId);
+yAxis2.setPosition(Position.Secondary);
+final Color RED = Display.getDefault().getSystemColor(SWT.COLOR_RED);
+yAxis2.getTick().setForeground(RED);
+yAxis2.getTitle().setForeground(RED);
+yAxis2.getTitle().setText("Amplitude 2");
+
+// create line series
+ILineSeries lineSeries1 = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "line series 1");
+lineSeries1.setYSeries(ySeries1);
+ILineSeries lineSeries2 = (ILineSeries) chart.getSeriesSet()
+        .createSeries(SeriesType.LINE, "line series 2");
+lineSeries2.setYSeries(ySeries2);
+lineSeries2.setLineColor(RED);
+
+// assign series to second Y axis
+lineSeries2.setYAxisId(axisId);
+
+// adjust the axis range
+chart.getAxisSet().adjustRange();
+```
+
+Note: you can find some other example code at [GitHub](https://github.com/eclipse/swtchart).
+
+1. clone or download git workspace from https://github.com/eclipse/swtchart.
+2. import Eclipse projects into Eclipse workspace.
+3. run *Example or RunAllExamples in org.eclipse.swtchart.examples as Java application.
+
+
+#### References
+
+##### Links
+
+[SWT: The Standard Widget Toolkit](http://www.eclipse.org/swt)
+
+
 ## Extensions
 ```org.eclipse.swtchart.extensions```
