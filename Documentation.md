@@ -1308,3 +1308,44 @@ Note: you can find some other example code at [GitHub](https://github.com/eclips
 
 ## Extensions
 ```org.eclipse.swtchart.extensions```
+
+### Getting started
+
+#### Scrollable Chart
+
+The base SWTChart is encapsulated via the ```ScrollableChart``` composite.
+
+![scrollable_chart](images/documentation/scrollable_chart.png)
+
+The scrollable chart enriches the charts by many useful patterns and extensions like:
+
+  * horizontal scroll bar
+  * vertical scroll bar
+  * unified way to create/handle additional X and Y axes
+  * export options
+  * the menu and event system can be designed customer-specific
+  * unique way to handle the chart and series settings
+
+
+#### Chart Settings
+
+All chart settings of the basic documentation can be accessed/modified via the ```IChartSettings``` instance.
+
+```java
+IChartSettings chartSettings = scrollableChart.getChartSettings();
+chartSettings.setTitle("Demo");
+chartSettings.setCreateMenu(true);
+scrollableChart.applySettings(chartSettings);
+```
+
+#### Series Settings
+
+All series settings of the basic documentation can be accessed/modified via the ```ISeriesSettings``` instance.
+
+```java
+ISeriesData seriesData = SeriesConverter.getSeriesXY(SeriesConverter.LINE_SERIES_1);
+ILineSeriesData lineSeriesData = new LineSeriesData(seriesData);
+ILineSeriesSettings lineSeriesSettings = lineSeriesData.getSettings();
+lineSeriesSettings.setEnableArea(true);
+```
+
