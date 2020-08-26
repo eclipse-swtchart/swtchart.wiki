@@ -4,7 +4,7 @@
 * Scatter Charts
 * Stack Charts
 * Bar Charts
-* [Pie Charts](PieCharts)
+* [Pie Charts](PieCharts/PieCharts.md)
 * Area charts
 * Step charts
 

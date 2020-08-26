@@ -1,16 +1,16 @@
 # Pie Charts
 
-![doughnut](images/piecharts/doughnut_chart.png)
+![doughnut](../images/piecharts/doughnut_chart.png)
 
 ## Description
 Pie charts are often used to display percentage data.
 
 ## Types
 
-Pie Chart
-Doughnut Chart
-Multilevel Pie Chart
-Multilevel Doughnut Chart
+* Pie Chart
+* Doughnut Chart
+* Multilevel Pie Chart
+* Multilevel Doughnut Chart
 
 ## Examples
 
@@ -30,3 +30,8 @@ Multilevel Doughnut Chart
 		return chart;
 	}
 ```
+
+## ReadyMade APIs
+
+* [SWTChart Bundle](Basic.md)
+* [SWTChart Extensions Bundle](Extension.md)
