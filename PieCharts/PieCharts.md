@@ -34,7 +34,7 @@ Pie charts are often used to display percentage data.
 ## ReadyMade APIs
 
 * [SWTChart Bundle](#basic-piecharts-and-doughnut-charts)
-* [SWTChart Extensions Bundle](#Extension)
+* [SWTChart Extensions Bundle](#extended-pie-charts)
 
 # Basic PieCharts and Doughnut Charts
 
@@ -113,7 +113,7 @@ Set the highlight settings
     circularSeries.getPieSliceFromPosition(int x, int y);
 ```
 
-# Extended Pie Charts (enhanced interactivity)
+# Extended Pie Charts
 
 ## Initialise
 For both Pie Chart and Doughnut Chart,
