@@ -33,7 +33,7 @@ Pie charts are often used to display percentage data.
 
 ## ReadyMade APIs
 
-* [SWTChart Bundle](#Basic)
+* [SWTChart Bundle](#basic-piecharts-and-doughnut-charts(limited interactivity))
 * [SWTChart Extensions Bundle](#Extension)
 
 # Basic PieCharts and Doughnut Charts(limited interactivity)
