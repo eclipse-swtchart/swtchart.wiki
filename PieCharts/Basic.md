@@ -28,16 +28,16 @@
 ```
 Error is thrown if labels.length != values.length
 
-![singlePie](../images/piecharts/singleLevelPie.png)
+![singlePie](images/piecharts/singleLevelPie.png)
 
-![singleLevelDoughnut](../images/piecharts/singleLevelDoughnut.png)
+![singleLevelDoughnut](images/piecharts/singleLevelDoughnut.png)
 
 ### Set the children of any element.
 ```java
     circularSeries.getNodeById("Element Label").addChildren(String[] childrenLabels, double  childrenValues);
 ```
-![multiLevelDoughnut](../images/piecharts/multiLevelDoughnut.png)
-![multiLevelPie](../images/piecharts/multiLevelPie.png)
+![multiLevelDoughnut](images/piecharts/multiLevelDoughnut.png)
+![multiLevelPie](images/piecharts/multiLevelPie.png)
 
 ## Set settings
 
