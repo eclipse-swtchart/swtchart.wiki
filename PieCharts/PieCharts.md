@@ -1,6 +1,6 @@
 # Pie Charts
 
-![doughnut](../images/piecharts/doughnut_chart.png)
+![doughnut](../images/piecharts/doughnut_chart)
 
 ## Description
 Pie charts are often used to display percentage data.
