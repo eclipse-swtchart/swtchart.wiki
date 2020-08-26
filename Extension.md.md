@@ -62,4 +62,4 @@ Displays data of the node on hover.
 ```java
     chartSettings.setShowLegendMarker(boolean showLegendMarker);
 ```
-![hover pie chart](../images/piecharts/hoverPieChart.png)
+![hover pie chart](images/piecharts/hoverPieChart.png)
