@@ -8,7 +8,7 @@ For both Pie Chart and Doughnut Chart,
 
 ## Set Data
 ```java
-	ICircularSeriesData circularSeriesData = new CircularSeriesData();
+    ICircularSeriesData circularSeriesData = new CircularSeriesData();
     circularSeriesData.setSeries(String[] labels, double[] values);
     circularSeriesData.getNodeById("Element Label").addChildren(String[] childrenLabels, double  childrenValues);
 ```
@@ -37,12 +37,12 @@ For both Pie Chart and Doughnut Chart,
 
 ### when false
 #### on clicking on Asia
-![highlight](../images/piecharts/highlightPie.png)
+![highlight](images/piecharts/highlightPie.png)
 
 ### when true
-![multilevelWithLegend](../images/piecharts/legendMultiLevelPie.png)
+![multilevelWithLegend](images/piecharts/legendMultiLevelPie.png)
 #### on clicking Asia
-![redrawn](../images/piecharts/redrawn_pie_chart.png)
+![redrawn](images/piecharts/redrawn_pie_chart.png)
 
 #### setting to maximise the space utilised by the charts
 ```java
@@ -62,4 +62,4 @@ Displays data of the node on hover.
 ```java
     chartSettings.setShowLegendMarker(boolean showLegendMarker);
 ```
-![hover pie chart](../images/piecharts/hoverPieChart.png)
+![hover pie chart](images/piecharts/hoverPieChart.png)
