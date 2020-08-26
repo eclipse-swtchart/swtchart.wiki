@@ -33,10 +33,10 @@ Pie charts are often used to display percentage data.
 
 ## ReadyMade APIs
 
-* [SWTChart Bundle](#basic-piecharts-and-doughnut-charts(limited interactivity))
+* [SWTChart Bundle](#basic-piecharts-and-doughnut-charts)
 * [SWTChart Extensions Bundle](#Extension)
 
-# Basic PieCharts and Doughnut Charts(limited interactivity)
+# Basic PieCharts and Doughnut Charts
 
 ### Pie Charts and Doughnut Charts in the SWTChart bundle support building single level and MultiLevel Charts.
 
