@@ -19,11 +19,11 @@ It supports:
 
 The package is splitted into different bundles:
 
-0. org.eclipse.swtchart (basic charts)
-0. org.eclipse.swtchart.extensions (flexible configuration via chart settings)
-0. org.eclipse.swtchart.customcharts (PCA, ...)
-0. org.eclipse.swtchart.export (basic export functionality ... no dependencies)
-0. org.eclipse.swtchart.export.extended (extended export: AWT, Apache Batik ... as dependencies are required)
+1. org.eclipse.swtchart (basic charts)
+2. org.eclipse.swtchart.extensions (flexible configuration via chart settings)
+3. org.eclipse.swtchart.customcharts (PCA, ...)
+4. org.eclipse.swtchart.export (basic export functionality ... no dependencies)
+5. org.eclipse.swtchart.export.extended (extended export: AWT, Apache Batik ... as dependencies are required)
 
 Have a look at the [screenshot gallery](Gallery) or the general [documentation](Documentation).
 
