@@ -12,7 +12,7 @@ Pie charts are often used to display percentage data.
 * Multilevel Pie Chart
 * Multilevel Doughnut Chart
 
-## Examples
+## Example
 
 ```java
 	public Chart createChart(Composite parent) {
@@ -33,34 +33,37 @@ Pie charts are often used to display percentage data.
 
 ## ReadyMade APIs
 
-* [SWTChart Bundle](#basic-piecharts-and-doughnut-charts)
-* [SWTChart Extensions Bundle](#extended-pie-charts)
+* [SWTChart Basic](#basic)
+* [SWTChart Extensions](#extensions)
 * [SWTChart Parallel Pie Charts](#parallel-pie-charts)
-# Basic PieCharts and Doughnut Charts
 
-### Pie Charts and Doughnut Charts in the SWTChart bundle support building single level and MultiLevel Charts.
 
-## Initialising
+## Basic
+```org.eclipse.swtchart```
+
+Pie Charts and Doughnut Charts in the SWTChart bundle support building single level and MultiLevel Charts.
+
+### Initializing
 
 ```java
     Chart chart = new Chart(parent, SWT.NONE);
 	chart.getTitle().setText("Title");
 ```
 
-### The only point where the APIs for Pie Chart and Doughnut Chart differ is this.
+#### The only point where the APIs for Pie Chart and Doughnut Chart differ is this.
 
-### Pie Charts
+#### Pie Charts
 ```java
 	ICircularSeries<?> circularSeries = (ICircularSeries<?>)chart.getSeriesSet().createSeries(SeriesType.PIE, "series title here");
 ```
-### Doughnut Charts
+#### Doughnut Charts
 ```java
 	ICircularSeries<?> circularSeries = (ICircularSeries<?>)chart.getSeriesSet().createSeries(SeriesType.DOUGHNUT, "series title here");
 ```
 
-## Setting Data
+### Setting Data
 
-### Set the base series
+#### Set the base series
 ```java
     circularSeries.setSeries(String[] labels, double[] values);
 ```
@@ -70,21 +73,21 @@ Error is thrown if labels.length != values.length
 
 ![singleLevelDoughnut](images/piecharts/singleLevelDoughnut.png)
 
-### Set the children of any element.
+#### Set the children of any element.
 ```java
     circularSeries.getNodeById("Element Label").addChildren(String[] childrenLabels, double  childrenValues);
 ```
 ![multiLevelDoughnut](images/piecharts/multiLevelDoughnut.png)
 ![multiLevelPie](images/piecharts/multiLevelPie.png)
 
-## Set settings
+### Set settings
 
-### Change color of a node
+#### Change color of a node
 ```java
     circularSeries.setColor("Label of Node", Color color);
 ```
 
-### Highlight a node
+#### Highlight a node
 ```java
     multiLevelPie.setHighlightedNode(multiLevelPie.getNodeById("Label"));
 ```
@@ -95,33 +98,35 @@ Set the highlight settings
     circularSeries.setHighlightColor(Color color);
 ```
 
-### Border settings
+#### Border settings
 ```java
     circularSeries.setBorderStyle(int borderStyle);
     circularSeries.setBorderWidth(int borderWidth);
     circularSeries.setBorderColor(Color color);
 ```
 
-### Use the same data for different circular chart
+#### Use the same data for different circular chart
 ```java
     circularSeries.setDataModel(IdNodeDataModel data);
     circularSeries.getModel();
 ```
 
-### Get the node from the position
+#### Get the node from the position
 ```java
     circularSeries.getPieSliceFromPosition(int x, int y);
 ```
 
-# Extended Pie Charts
 
-## Initialise
+## Extensions
+```org.eclipse.swtchart.extensions```
+
+### Initialize
 For both Pie Chart and Doughnut Chart,
 ```java
     PieChart circularChart = new PieChart(Composite parent, int style);
 ```
 
-## Set Data
+### Set Data
 ```java
     ICircularSeriesData circularSeriesData = new CircularSeriesData();
     circularSeriesData.setSeries(String[] labels, double[] values);
@@ -133,45 +138,45 @@ For both Pie Chart and Doughnut Chart,
     circularChart.addSeriesData(circularSeriesData);
 ```
 
-## Set Series Settings
+### Set Series Settings
 
 ```java
     ICircularSettings circularSettings = circularSeriesData.getSettings();
 ```
 
-### Set SeriesType
+#### Set SeriesType
 ```java
     circularSettings.setSeriesType(SeriesType type);
 ```
 
-### setting to render chart dynamically
+#### setting to render chart dynamically
 ```java
     circularSettings.setRedrawOnClick(boolean setRedrawOnClick);
     // set true to render chart dynamically. If false, will highlight the node on click.
 ```
 
-### when false
-#### on clicking on Asia
+#### when false
+##### on clicking on Asia
 ![highlight](images/piecharts/highlightPie.png)
 
-### when true
+#### when true
 ![multilevelWithLegend](images/piecharts/legendMultiLevelPie.png)
-#### on clicking Asia
+##### on clicking Asia
 ![redrawn](images/piecharts/redrawn_pie_chart.png)
 
-#### setting to maximise the space utilised by the charts
+##### setting to maximise the space utilised by the charts
 ```java
     circularSettings.setFillEntireSpace(boolean fillEntireSpace);
     //set true to enable
 ```
 
-## Set Chart Settings
+### Set Chart Settings
 
 ```java
 	IChartSettings chartSettings = getChartSettings();
 ```
 
-### Set tooltip
+#### Set tooltip
 Displays data of the node on hover.
 
 ```java
@@ -179,9 +184,9 @@ Displays data of the node on hover.
 ```
 ![hover pie chart](images/piecharts/hoverPieChart.png)
 
-# Parallel Pie Charts
+### Parallel Pie Charts
 
-## Initialisation
+#### Initialization
 
 ```java
     ParallelPieCharts(Composite parent, SeriesType type, boolean redraw);
@@ -193,11 +198,11 @@ Displays data of the node on hover.
 ![singleParallel](images/piecharts/singleParallelPies.png)
 ![singleParallel](images/piecharts/parallelSingleDoughnut.png)
 
-### Data Series
+##### Data Series
 
 Each chart is drawn separately, but are in sync with each other. The APIs cover all the functionalities that individual Pie Charts can offer.
 
-#### Single Level parallel Pies
+###### Single Level parallel Pies
 
 ```java
     addPieChartSeries(String labels[], double val[][]);
@@ -208,7 +213,7 @@ Each chart is drawn separately, but are in sync with each other. The APIs cover 
 ![para](images/piecharts/highlightParallelPies.png)
 ![data](images/piecharts/highlightedParallelDoughnut.png)
 
-#### Multi-level parallel pies
+###### Multi-level parallel pies
 ```java
     addChild(String parentId, String childId, double[] vals);
 ```
@@ -219,7 +224,7 @@ Each chart is drawn separately, but are in sync with each other. The APIs cover 
 ![redrawParallelDoughnut](images/piecharts/redrawParallelDoughnut.png)
 ![redraw](images/piecharts/parallelRedrawDoughnut.png)
 
-### Setting Chart Titles
+##### Setting Chart Titles
 ```java
     setChartTitles(String[] titles);
 ```
