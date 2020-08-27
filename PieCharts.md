@@ -178,3 +178,49 @@ Displays data of the node on hover.
     chartSettings.setShowLegendMarker(boolean showLegendMarker);
 ```
 ![hover pie chart](images/piecharts/hoverPieChart.png)
+
+# Parallel Pie Charts
+
+## Initialisation
+
+```java
+    ParallelPieCharts(Composite parent, SeriesType type, boolean redraw);
+```
+
+* SeriesType is SeriesType.PIE for Pie Charts, SeriesType.Doughnut for Doughnut Charts
+* The third Parameter is true if dynamically the charts need to be redrawn, else they will be highlighted in sync.
+
+![singleParallel](images/piecharts/singleParallelPies.png)
+![singleParallel](images/piecharts/parallelSingleDoughnut.png)
+
+### Data Series
+
+Each chart is drawn separately, but are in sync with each other. The APIs cover all the functionalities that individual Pie Charts can offer.
+
+#### Single Level parallel Pies
+
+```java
+    addPieChartSeries(String labels[], double val[][]);
+```
+* The first argument denotes the label of each pie slice of a chart.
+* The size of the second argument is same as that of the first, and each of the element is the list of values the label string in the corresponding first argument will take in the charts. (Same as in Linux Pie Chart Tools)
+
+![para](images/piecharts/highlightParallelPies.png)
+![data](images/piecharts/highlightedParallelDoughnut.png)
+
+#### Multi-level parallel pies
+```java
+    addChild(String parentId, String childId, double[] vals);
+```
+* The first argument is the label of the Pie Slice to which we are adding the Child
+* The second argument is the label of the node we wish to introduce into the charts
+* The third argument is the list of values that the node takes in all the charts.
+
+![redrawParallelDoughnut](images/piecharts/redrawParallelDoughnut.png)
+![redraw](images/piecharts/parallelRedrawDoughnut.png)
+
+### Setting Chart Titles
+```java
+    setChartTitles(String[] titles);
+```
+* Sets the titles of the charts
