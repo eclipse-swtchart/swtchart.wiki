@@ -25,7 +25,10 @@ The package is splitted into different bundles:
 4. org.eclipse.swtchart.export (basic export functionality ... no dependencies)
 5. org.eclipse.swtchart.export.extended (extended export: AWT, Apache Batik ... as dependencies are required)
 
-Have a look at the [screenshot gallery](Gallery) or the general [documentation](Documentation).
+YouTube:
+[SWTChart | Virtual Eclipse Community Meetup](https://youtu.be/t0PQ1M3NCwI)
+
+Have also a look at the [screenshot gallery](Gallery) or the general [documentation](Documentation).
 
 ![chart](images/home/chart.png)
 
